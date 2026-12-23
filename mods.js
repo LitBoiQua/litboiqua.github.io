@@ -1,0 +1,72 @@
+// ============================================================
+//  YOUR SITE SETTINGS — change these to make the site yours
+// ============================================================
+window.SITE = {
+  name: "LitBoiQua's Mods",
+  tagline: "I make mods for games. Check them out and download them here.",
+  // Big picture on the home page. To use your own render, save it in the images
+  // folder and change the name here. A PNG with a see-through background looks best:
+  // set heroCutout to true for that kind of picture.
+  heroImage: "images/sc2-link-icon.jpg",
+  heroCutout: false,
+  heroMod: "sc2-link",                        // which mod the picture links to
+  about: "Hey, I'm LitBoiQua. I make mods for all kinds of games, not just one. This is where I post them, so you can see what each mod does, download it and find out how to install it. Thanks for checking out my work, and have fun!",
+  donate: "https://cash.app/$litboiqua",       // your Cash App link
+  youtube: "https://www.youtube.com/@litboiqua", // Subscribe buttons open this (leave empty to hide them)
+  contact: "",                                // e.g. "you@example.com" or a Discord tag
+  socials: [
+    { label: "YouTube", url: "https://www.youtube.com/@litboiqua" },            // leave url empty to hide a link
+    { label: "Discord", url: "" },
+    { label: "X / Twitter", url: "" },
+    { label: "GameBanana", url: "" }
+  ]
+};
+
+// ============================================================
+//  YOUR MODS — newest first. To post a mod, open the site's
+//  "Post a mod" page, fill it in, press Copy, and paste the
+//  result at the top of this list (right after the "[").
+//
+// ============================================================
+window.MODS = [
+  {
+    id: "sc2-link",
+    title: "Soul Calibur 2 Link",
+    game: "Twilight Princess",
+    platform: "PC (Dusklight)",
+    region: "Twilight Princess Dusklight",
+    version: "0.15.0",
+    updated: "2026-12-22",
+    status: "Released",
+    hue: 140,
+    banner: "images/sc2-link-banner.jpg",
+    thumb: "images/sc2-link-icon.jpg",
+    summary: "Play as Soul Calibur 2 Link in all of his tunics, with his own battle voice, new sword moves and an Ocarina of Time style HUD, map and music.",
+    description: "Play as Soul Calibur 2 Link in all of his tunics, with his own battle voice, new sword moves, idle and horse riding animations, and moving hair, hat and tunic. He brings the Master Sword, Gilded Sword, Mirror Shield, Hookshot, Iron Boots, blue ocarina and Navi. Made by LitBoiQua.",
+    download: { url: "https://github.com/LitBoiQua/litboiqua.github.io/releases/download/sc2-link-v0.15.0/SC2-Link-v0.15.0.zip", label: "Download v0.15.0 (.zip)", size: "577 MB" },
+    install: "dusk",
+    notes: [
+      "Made for Twilight Princess Dusklight on PC. It is not for Wii or GameCube.",
+      "Works with Twilit Essentials.",
+      "Keep Twilight HD HUD off.",
+      "This is a big download (577 MB)."
+    ],
+    bugs: [],
+    changes: [
+      { title: "Soul Calibur 2 Link", text: "His own look in all of his tunics, with moving hair, hat and tunic." },
+      { title: "New animations", text: "New sword moves, idle animations and horse riding animations." },
+      { title: "Battle voice", text: "Link's Soul Calibur 2 battle voice." },
+      { title: "Weapons and items", text: "Master Sword, Gilded Sword, Mirror Shield, Hookshot, Iron Boots, blue ocarina and Navi." },
+      { title: "Ocarina of Time style", text: "HUD, menus, map and music in the style of Ocarina of Time." },
+      { title: "Golden wolf and hit sparks", text: "A golden wolf, and big hit sparks when you strike enemies." },
+      { title: "Controls: menus", text: "Start opens items, D-pad down opens equipment, D-pad right opens the map and D-pad up shows the controls." },
+      { title: "Controls: extras", text: "D-pad left calls Navi, LB calls Midna and Select opens photo mode." }
+    ],
+    screenshots: [],
+    video: "",
+    changelog: [],
+    credits: [
+      { name: "LitBoiQua", role: "Made everything in this mod" }
+    ]
+  }
+];
