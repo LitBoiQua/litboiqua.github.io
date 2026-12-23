@@ -61,7 +61,7 @@ window.MODS = [
       { title: "Controls: extras", text: "D-pad left calls Navi, LB calls Midna and Select opens photo mode." }
     ],
     screenshots: [],
-    video: "",
+    video: "https://youtu.be/TKKTaqfOKRk",
     changelog: [],
     credits: [
       { name: "LitBoiQua", role: "Made everything in this mod" }
