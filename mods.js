@@ -23,10 +23,7 @@ window.SITE = {
 };
 
 // ============================================================
-//  YOUR MODS — newest first. To post a mod, open the site's
-//  "Post a mod" page, fill it in, press Copy, and paste the
-//  result at the top of this list (right after the "[").
-//
+//  YOUR MODS - newest first.
 // ============================================================
 window.MODS = [
   {
