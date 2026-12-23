@@ -32,7 +32,7 @@ window.MODS = [
     game: "Twilight Princess",
     platform: "PC (Dusklight)",
     region: "Twilight Princess Dusklight",
-    version: "0.15.1",
+    version: "0.15.2",
     updated: "2026-12-23",
     status: "Released",
     hue: 140,
@@ -40,7 +40,7 @@ window.MODS = [
     thumb: "images/sc2-link-icon.jpg",
     summary: "Play as Soul Calibur 2 Link in all of his tunics, with his own battle voice, new sword moves and an Ocarina of Time style HUD, map and music.",
     description: "Play as Soul Calibur 2 Link in all of his tunics, with his own battle voice, new sword moves, idle and horse riding animations, and moving hair, hat and tunic. He brings the Master Sword, Gilded Sword, Mirror Shield, Hookshot, Iron Boots, blue ocarina and Navi. Made by LitBoiQua.",
-    download: { url: "https://github.com/LitBoiQua/litboiqua.github.io/releases/download/sc2-link-v0.15.1/SC2-Link-v0.15.1.zip", label: "Download v0.15.1 (.zip)", size: "577 MB" },
+    download: { url: "https://github.com/LitBoiQua/litboiqua.github.io/releases/download/sc2-link-v0.15.2/SC2-Link-v0.15.2.zip", label: "Download v0.15.2 (.zip)", size: "577 MB" },
     install: "dusk",
     alt: { id: "sc2-link-android", label: "Get the Android beta" },
     notes: [
@@ -63,6 +63,7 @@ window.MODS = [
     screenshots: [],
     video: "https://youtu.be/ls8XHWWlx6Q",
     changelog: [
+      { version: "0.15.2", date: "2026-12-23", items: ["Fixed a lot of bugs."] },
       { version: "0.15.1", date: "2026-12-23", items: ["Bug fixes."] }
     ],
     credits: [
