@@ -45,8 +45,9 @@ window.MODS = [
     description: "Play as Soul Calibur 2 Link in all of his tunics, with his own battle voice, new sword moves, idle and horse riding animations, and moving hair, hat and tunic. He brings the Master Sword, Gilded Sword, Mirror Shield, Hookshot, Iron Boots, blue ocarina and Navi. Made by LitBoiQua.",
     download: { url: "https://github.com/LitBoiQua/litboiqua.github.io/releases/download/sc2-link-v0.15.0/SC2-Link-v0.15.0.zip", label: "Download v0.15.0 (.zip)", size: "577 MB" },
     install: "dusk",
+    alt: { id: "sc2-link-android", label: "Get the Android version" },
     notes: [
-      "Made for Twilight Princess Dusklight on PC. It is not for Wii or GameCube.",
+      "Made for Twilight Princess Dusklight on PC. On a phone or tablet, get the Android version instead.",
       "Works with Twilit Essentials.",
       "Keep Twilight HD HUD off.",
       "This is a big download (577 MB)."
@@ -61,6 +62,41 @@ window.MODS = [
       { title: "Golden wolf and hit sparks", text: "A golden wolf, and big hit sparks when you strike enemies." },
       { title: "Controls: menus", text: "Start opens items, D-pad down opens equipment, D-pad right opens the map and D-pad up shows the controls." },
       { title: "Controls: extras", text: "D-pad left calls Navi, LB calls Midna and Select opens photo mode." }
+    ],
+    screenshots: [],
+    video: "",
+    changelog: [],
+    credits: [
+      { name: "LitBoiQua", role: "Made everything in this mod" }
+    ]
+  },
+  {
+    id: "sc2-link-android",
+    title: "Soul Calibur 2 Link (Android)",
+    game: "Twilight Princess",
+    platform: "Android (Dusklight)",
+    region: "Twilight Princess Dusklight",
+    version: "0.15.0",
+    updated: "2026-12-22",
+    status: "Released",
+    hue: 140,
+    banner: "images/sc2-link-banner.jpg",
+    thumb: "images/sc2-link-icon.jpg",
+    summary: "The Android version. Play as Soul Calibur 2 Link in all of his tunics, with his own battle voice and new animations.",
+    description: "The Android version of Soul Calibur 2 Link. Play as him in all of his tunics, with his own battle voice and new sword, idle and horse riding animations. He brings the Master Sword, Gilded Sword, Mirror Shield, Hookshot, Iron Boots and blue ocarina, with matching item icons. Made by LitBoiQua.",
+    download: { url: "https://github.com/LitBoiQua/litboiqua.github.io/releases/download/sc2-link-android-v0.15.0/SC2-Link-Android-v0.15.0.zip", label: "Download for Android (.zip)", size: "129 MB" },
+    install: "android",
+    alt: { id: "sc2-link", label: "Get the PC version" },
+    notes: [
+      "For Twilight Princess Dusklight on Android only.",
+      "Uses the normal game HUD and menus. The Ocarina of Time style HUD is only in the PC version."
+    ],
+    bugs: [],
+    changes: [
+      { title: "Soul Calibur 2 Link", text: "His own look in all of his tunics." },
+      { title: "New animations", text: "New sword, idle and horse riding animations." },
+      { title: "Battle voice", text: "Link's Soul Calibur 2 battle voice." },
+      { title: "Weapons and items", text: "Master Sword, Gilded Sword, Mirror Shield, Hookshot, Iron Boots and blue ocarina, with matching item icons." }
     ],
     screenshots: [],
     video: "",
