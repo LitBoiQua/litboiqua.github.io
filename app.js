@@ -55,7 +55,7 @@ const pages = {
     <section class="band"><div class="wrap">
       <div class="head"><h2>Latest releases</h2><a href="#mods">${MODS.length === 1 ? 'See it on the mods page' : `All ${MODS.length} mods`}</a></div>
       ${sampleNote()}
-      ${latest.length ? `<div class="grid">${latest.map(card).join('')}</div>` : `<div class="empty">No mods posted yet. Use <a href="#post">Post a mod</a> to add your first one.</div>`}
+      ${latest.length ? `<div class="grid">${latest.map(card).join('')}</div>` : `<div class="empty">No mods posted yet. Check back soon.</div>`}
     </div></section>
     ${giveBand()}`;
   },
@@ -104,40 +104,6 @@ const pages = {
       ${socials.length ? `<h2>Find me</h2><div class="row" style="display:flex;gap:10px;flex-wrap:wrap">${socials.map(s=>`<a class="btn ghost" href="${esc(s.url)}">${esc(s.label)}</a>`).join('')}</div>` : ''}
       ${S.contact ? `<p>Contact: <b>${esc(S.contact)}</b></p>` : ''}
     </div></section>${giveBand()}`;
-  },
-  post() {
-    const f = (id, label, ph='', type='text', hint='') => `<label for="${id}">${label}${hint?` <small>${hint}</small>`:''}<input id="${id}" type="${type}" placeholder="${esc(ph)}"></label>`;
-    const t = (id, label, ph, hint='') => `<label class="full" for="${id}">${label}${hint?` <small>${hint}</small>`:''}<textarea id="${id}" placeholder="${esc(ph)}"></textarea></label>`;
-    return `<section class="band"><div class="wrap">
-      <h1>Post a mod</h1>
-      <p style="max-width:70ch">Fill this in, press <b>Copy entry</b>, then paste it at the top of the list in <code>mods.js</code> (right after <code>window.MODS = [</code>) and re-upload your site. Your draft is kept in this browser while you work.</p>
-      <div class="cols">
-        <form class="form" id="pf">
-          ${f('f-title','Mod name','Ultra Rebalance')}${f('f-game','Game','Twilight Princess')}
-          <label for="f-platform">Platform<select id="f-platform"><option>PC (Dusklight)</option><option>Android (Dusklight)</option><option>Other</option></select></label>
-          ${f('f-region','Region / version','Dusklight')}
-          ${f('f-version','Mod version','1.0')}
-          <label for="f-status">Status<select id="f-status"><option>Released</option><option>Beta</option><option>In progress</option></select></label>
-          ${f('f-url','Download link','https://drive.google.com/…','url','Google Drive, MediaFire, GitHub…')}${f('f-size','File size','25 MB')}
-          <label for="f-hue">Banner color <small>if you have no banner image</small><input id="f-hue" type="range" min="0" max="359" value="14"></label>
-          ${f('f-banner','Banner image file','images/my-banner.png','text','optional, 2:1 shape')}${f('f-video','Video link','https://youtube.com/…','url','optional')}
-          ${t('f-summary','One-line summary','Enemies hit harder and shielding is manual.')}
-          ${t('f-desc','Description','What the mod is, how long it took, what it plays like…')}
-          ${t('f-changes',"What's changed",'Manual shielding: Shield is back on R.\nTougher enemies: Double damage.','one per line, “Title: details”')}
-          ${t('f-notes','Notes before you install','Keep Twilight HD HUD off.','one per line')}
-          ${t('f-bugs','Known bugs','Camera can lock after a cutscene.','one per line')}
-          ${t('f-log','What\'s new in this version','Fixed a softlock\nRebalanced the final boss','one per line, goes in the changelog')}
-          ${t('f-credits','Credits','Your name - Design and testing\nA friend - Code','one per line, “Name - role”')}
-          ${t('f-shots','Screenshot files','images/shot-1.png\nimages/shot-2.png','one per line, optional')}
-          <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="f-clear">Clear form</button></div>
-        </form>
-        <div>
-          <h3>Card preview</h3><div id="pv" style="max-width:380px;margin-bottom:24px"></div>
-          <div class="head" style="margin-bottom:10px"><h3 style="margin:0">Entry for mods.js</h3><button class="btn hot" type="button" id="copy">Copy entry</button></div>
-          <pre id="code"></pre>
-        </div>
-      </div>
-    </div></section>`;
   }
 };
 
@@ -188,48 +154,6 @@ function drawList() {
   document.getElementById('list').innerHTML = rows.length ? rows.map(card).join('') : `<div class="empty">No mods match that search.</div>`;
 }
 
-// ---------- post a mod ----------
-const FIELDS = ['f-title','f-game','f-platform','f-region','f-version','f-status','f-url','f-size','f-install','f-hue','f-banner','f-video','f-summary','f-desc','f-changes','f-notes','f-bugs','f-log','f-credits','f-shots'];
-let draft = {};
-const lines = s => String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
-const slug = s => String(s||'new-mod').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'new-mod';
-function today() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
-function buildEntry() {
-  const d = draft, ver = d['f-version'] || '';
-  return {
-    id: slug(d['f-title']), title: d['f-title'] || 'New mod', game: d['f-game'] || '', platform: d['f-platform'] || 'PC (Dusklight)',
-    region: d['f-region'] || '', version: ver, updated: today(), status: d['f-status'] || 'Released', hue: Number(d['f-hue'] ?? 14),
-    banner: d['f-banner'] || '', summary: d['f-summary'] || '', description: d['f-desc'] || '',
-    download: { url: d['f-url'] || '', label: d['f-url'] ? `Download${ver ? ' v' + ver : ''}` : '', size: d['f-size'] || '' },
-    install: d['f-install'] || 'dusk',
-    notes: lines(d['f-notes']), bugs: lines(d['f-bugs']),
-    changes: lines(d['f-changes']).map(l => { const i = l.indexOf(':'); return i > 0 ? { title: l.slice(0,i).trim(), text: l.slice(i+1).trim() } : { title: l, text: '' }; }),
-    screenshots: lines(d['f-shots']), video: d['f-video'] || '',
-    changelog: lines(d['f-log']).length ? [{ version: ver || '1.0', date: today(), items: lines(d['f-log']) }] : [],
-    credits: lines(d['f-credits']).map(l => { const [n, ...r] = l.split(' - '); return { name: n.trim(), role: r.join(' - ').trim() }; })
-  };
-}
-function updatePost(save) {
-  for (const id of FIELDS) { const e = document.getElementById(id); if (e) draft[id] = e.value; }
-  const m = buildEntry();
-  document.getElementById('pv').innerHTML = card(m);
-  document.getElementById('code').textContent = JSON.stringify(m, null, 2) + ',';
-  if (save) { try { localStorage.setItem('modsite-draft', JSON.stringify(draft)); } catch (e) {} }
-}
-function bindPost() {
-  for (const id of FIELDS) { const e = document.getElementById(id); if (e && draft[id] != null) e.value = draft[id]; }
-  document.getElementById('pf').addEventListener('input', () => updatePost(true));
-  document.getElementById('pf').addEventListener('submit', e => e.preventDefault());
-  document.getElementById('f-clear').addEventListener('click', () => { draft = {}; document.getElementById('pf').reset(); updatePost(true); });
-  document.getElementById('copy').addEventListener('click', async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(document.getElementById('code').textContent); b.textContent = 'Copied!'; }
-    catch (err) { const r = document.createRange(); r.selectNodeContents(document.getElementById('code')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected — press Ctrl+C'; }
-    setTimeout(() => b.textContent = 'Copy entry', 2000);
-  });
-  updatePost(false);
-}
-
 // ---------- router ----------
 let guide = 'dusk';
 function route() {
@@ -240,7 +164,6 @@ function route() {
   view.innerHTML = html;
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + key));
   if (h === 'mods') { ['q','fgame','fplat'].forEach(id => document.getElementById(id).addEventListener('input', drawList)); drawList(); }
-  if (h === 'post') bindPost();
   document.title = (h.startsWith('mod-') && MODS.find(x => 'mod-' + x.id === h)?.title) || S.name || "LitBoiQua's Mods";
   window.scrollTo({ top: 0, behavior: 'instant' });
   enterPage(view);
@@ -254,7 +177,6 @@ view.addEventListener('click', e => { if (S.youtube && e.target.closest('[data-d
 thanks.addEventListener('click', e => { if (e.target === thanks || e.target.closest('[data-close]')) thanks.close(); });
 
 function start() {
-  try { draft = JSON.parse(localStorage.getItem('modsite-draft') || '{}'); } catch (e) { draft = {}; }
   document.getElementById('sitename').textContent = S.name || "LitBoiQua's Mods";
   document.getElementById('footname').textContent = S.name || "LitBoiQua's Mods";
   const give = document.getElementById('navgive');
