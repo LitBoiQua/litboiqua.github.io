@@ -61,7 +61,7 @@ window.MODS = [
       { title: "Controls: extras", text: "D-pad left calls Navi, LB calls Midna and Select opens photo mode." }
     ],
     screenshots: [],
-    video: "https://youtu.be/TKKTaqfOKRk",
+    video: "https://youtu.be/ls8XHWWlx6Q",
     changelog: [
       { version: "0.15.1", date: "2026-12-23", items: ["Bug fixes."] }
     ],
