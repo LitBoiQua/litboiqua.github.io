@@ -26,7 +26,7 @@ function banner(m) {
 const card = m => `<a class="card" href="#mod-${esc(m.id)}">
   <div class="ban">${m.thumb ? `<img src="${esc(m.thumb)}" alt="${esc(m.title)}" loading="lazy">` : banner(m)}</div>
   <div class="body">
-    <div class="chips">${isSample(m) ? '<span class="chip">Sample</span>' : ''}${statusChip(m.status)}<span class="chip">${esc(m.game)}</span></div>
+    <div class="chips">${isSample(m) ? '<span class="chip">Sample</span>' : ''}${statusChip(m.status)}<span class="chip">${esc(m.platform)}</span><span class="chip">${esc(m.game)}</span></div>
     <h3>${esc(m.title)}</h3><p>${esc(m.summary)}</p>
     <div class="meta">${m.version ? 'v' + esc(m.version) + ' · ' : ''}Updated ${esc(fmt(m.updated))}</div>
   </div></a>`;
@@ -75,7 +75,18 @@ const pages = {
   install() {
     return `<section class="band"><div class="wrap" style="max-width:900px">
       <h1>Install guides</h1>
-      <p>This guide is for my Twilight Princess Dusklight mods on PC.</p>
+      <p>These guides are for my Twilight Princess Dusklight mods.</p>
+      <div class="tabs"><a href="#install" class="${guide==='android'?'':'on'}" data-g="dusk">PC</a><a href="#install" class="${guide==='android'?'on':''}" data-g="android">Android</a></div>
+      ${guide === 'android' ? `
+      <h2>Installing on Android</h2>
+      <ol class="steps">
+        <li>Set up Twilight Princess Dusklight on your phone or tablet, using game files from a copy you own.</li>
+        <li>Download the <b>Android</b> version of the mod. Open the <code>.zip</code> in your Files app and extract it to get the <code>.dusk</code> file. Don't unzip the <code>.dusk</code> file itself.</li>
+        <li>In Dusklight, open <b>Settings</b>, then <b>Interface</b>, then <b>Open Data Folder</b>.</li>
+        <li>Put the <code>.dusk</code> file in the <code>mods</code> folder there. If there isn't one, make a folder named <code>mods</code>.</li>
+        <li>Restart Dusklight and make sure the mod is turned on in its mod manager.</li>
+        <li>To update, replace the old <code>.dusk</code> file with the new one. To remove the mod, delete it from the folder.</li>
+      </ol>` : `
       <h2>Installing a .dusk mod</h2>
       <ol class="steps">
         <li>Set up Twilight Princess Dusklight, using game files from a copy you own.</li>
@@ -83,7 +94,7 @@ const pages = {
         <li>Put the <code>.dusk</code> file in the <code>mods</code> folder next to <code>dusklight.exe</code>.</li>
         <li>Start the game. If the mod lists anything it needs (another mod, for example), add that to the <code>mods</code> folder too.</li>
         <li>To update, replace the old <code>.dusk</code> file with the new one. To remove the mod, delete it from the folder.</li>
-      </ol>
+      </ol>`}
     </div></section>`;
   },
   about() {
@@ -103,7 +114,7 @@ const pages = {
       <div class="cols">
         <form class="form" id="pf">
           ${f('f-title','Mod name','Ultra Rebalance')}${f('f-game','Game','Twilight Princess')}
-          <label for="f-platform">Platform<select id="f-platform"><option>PC (Dusklight)</option><option>Other</option></select></label>
+          <label for="f-platform">Platform<select id="f-platform"><option>PC (Dusklight)</option><option>Android (Dusklight)</option><option>Other</option></select></label>
           ${f('f-region','Region / version','Dusklight')}
           ${f('f-version','Mod version','1.0')}
           <label for="f-status">Status<select id="f-status"><option>Released</option><option>Beta</option><option>In progress</option></select></label>
@@ -141,6 +152,7 @@ function modPage(m) {
       <div class="row">
         ${dl ? `<a class="btn hot" data-dl href="${esc(m.download.url)}">${esc(m.download.label || 'Download')}</a>` : `<span class="btn hot" aria-disabled="true">No download yet</span>`}
         <a class="btn ghost" href="#install" data-g="${esc(m.install||'patch')}">Installation guide</a>
+        ${m.alt ? `<a class="btn ghost" href="#mod-${esc(m.alt.id)}">${esc(m.alt.label)}</a>` : ''}
         ${m.video ? `<a class="btn ghost" href="${esc(m.video)}">Watch the trailer</a>` : ''}
         ${subBtn()}
       </div>
