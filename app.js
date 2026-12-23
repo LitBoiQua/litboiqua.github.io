@@ -108,6 +108,7 @@ const pages = {
 };
 
 function modPage(m) {
+  const yt = (String(m.video || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
   const dl = m.download && m.download.url;
   const li = a => (a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   return `<section class="mtop${m.banner ? ' wide' : ''}"><div class="wrap">
@@ -119,7 +120,7 @@ function modPage(m) {
         ${dl ? `<a class="btn hot" data-dl href="${esc(m.download.url)}">${esc(m.download.label || 'Download')}</a>` : `<span class="btn hot" aria-disabled="true">No download yet</span>`}
         <a class="btn ghost" href="#install" data-g="${esc(m.install||'patch')}">Installation guide</a>
         ${m.alt ? `<a class="btn ghost" href="#mod-${esc(m.alt.id)}">${esc(m.alt.label)}</a>` : ''}
-        ${m.video ? `<a class="btn ghost" href="${esc(m.video)}">Watch the trailer</a>` : ''}
+        ${m.video ? `<a class="btn ghost" href="${esc(m.video)}" target="_blank" rel="noopener">Watch the trailer</a>` : ''}
         ${subBtn()}
       </div>
       <div class="size">${[m.download?.size, m.region, m.updated && 'Updated ' + fmt(m.updated)].filter(Boolean).map(esc).join(' · ')}</div>
@@ -129,6 +130,7 @@ function modPage(m) {
   <section class="band"><div class="wrap cols">
     <div>
       ${isSample(m) ? `<p class="sample">Sample mod, shown to demonstrate the page layout.</p>` : ''}
+      ${yt ? `<div class="sec trailer"><h2>Trailer</h2><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(m.title)} trailer" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : ''}
       <div class="sec"><h2>About this mod</h2><p>${esc(m.description)}</p></div>
       ${m.changes?.length ? `<div class="sec"><h2>What's changed</h2><div class="changes">${m.changes.map(c=>`<div><b>${esc(c.title)}</b><span>${esc(c.text)}</span></div>`).join('')}</div></div>` : ''}
       ${m.screenshots?.length ? `<div class="sec"><h2>Screenshots</h2><div class="shots">${m.screenshots.map((s,i)=>`<img src="${esc(s)}" alt="${esc(m.title)} screenshot ${i+1}" loading="lazy">`).join('')}</div></div>` : ''}
