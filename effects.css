@@ -1,0 +1,122 @@
+/* ============================================================
+   Site effects: gold lettering, page wipe, scroll animations.
+   Everything here is decoration; the layout is in index.html.
+   ============================================================ */
+:root{--gold:#f6cf6b;--gold-hi:#fff4c4;--gold-lo:#c07a22;--ember:#ff6a3d;
+--title:"Grenze Gotisch","Chakra Petch",Georgia,serif;
+--metal:linear-gradient(180deg,#fff6cf 8%,#f8d673 38%,#d08a2c 58%,#ffe08a 78%,#b56a1c)}
+
+/* ---- header ---- */
+header{border-bottom:1px solid #f6cf6b55;box-shadow:0 10px 30px #0007}
+.logo{font:700 27px/1 var(--title);color:var(--gold)}
+.logo svg{transition:rotate .7s cubic-bezier(.2,.9,.2,1)}.logo:hover svg{rotate:360deg}
+nav a{position:relative}
+nav a:not(.give)::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:3px;background:linear-gradient(90deg,var(--ember),var(--gold));clip-path:polygon(0 0,100% 50%,0 100%);scale:0 1;transform-origin:left;transition:scale .28s cubic-bezier(.2,.9,.2,1)}
+nav a:hover::after,nav a.on::after{scale:1 1}
+nav a.on{background:none;color:var(--gold)}
+
+/* ---- buttons ---- */
+.btn,nav a.give{position:relative;overflow:hidden;border-radius:6px;transition:translate .18s,box-shadow .18s,filter .18s}
+.btn:hover{translate:0 -3px}.btn:active{translate:0 1px}
+.btn.hot,nav a.give{background:linear-gradient(180deg,#ffd978,#ff9a45 55%,#f2622f) border-box;color:#1b0b05}
+.btn.hot:hover{box-shadow:0 8px 28px #ff8a4488}.btn.yt:hover{box-shadow:0 8px 28px #ff202066}
+.btn.ghost{background:#06181999;border-color:#f6cf6b99;color:var(--sand)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 8px 24px #f6cf6b2e}
+.btn::after,nav a.give::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#ffffffa6 50%,transparent 62%);translate:-110% 0;pointer-events:none}
+.btn:hover::after,nav a.give:hover::after{translate:110% 0;transition:translate .6s ease-out}
+
+/* ---- headings ---- */
+h1,.head h2,.sec h2,.giveband h2,#thanks h2,.wrap>h2{font-family:var(--title);font-weight:700}
+.wrap>h1,.mtop h1{font-size:clamp(44px,7vw,84px);line-height:.95;color:var(--gold)}
+.head h2,.sec h2,.wrap>h2{font-size:clamp(32px,4.4vw,48px);color:#fff}
+.head h2::after,.sec h2::after{content:"";display:block;height:4px;width:min(190px,60vw);margin-top:8px;background:linear-gradient(90deg,var(--gold),var(--ember) 60%,transparent);clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* ---- home: title made of metal letters ---- */
+.hero .wrap{max-width:1360px}
+.hero h1.metal{font-size:clamp(50px,12.4vw,168px);line-height:.88;margin:0 0 .06em;letter-spacing:0;-webkit-text-stroke:0;text-shadow:none;color:transparent}
+.metal .w{display:inline-block;white-space:nowrap}
+.metal .l{display:inline-block;position:relative}
+.metal .l::before,.metal .l::after{content:attr(data-c);position:absolute;inset:-.25em;padding:.25em;pointer-events:none}
+.metal .l::before{color:#041011;-webkit-text-stroke:.13em #041011;stroke-linejoin:round;text-shadow:0 .07em .12em #000c}
+.metal .l::after{background:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%) 160% 0/300% 100% no-repeat,var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx .metal .l{animation:slam .62s cubic-bezier(.15,1.2,.35,1) backwards;animation-delay:calc(var(--i)*42ms + .1s)}
+.fx .metal .l::after{animation:glint 6.5s linear infinite;animation-delay:calc(var(--i)*70ms + 1.4s)}
+@keyframes slam{0%{opacity:0;scale:3.2;translate:0 -.35em;rotate:-9deg}60%{opacity:1}100%{opacity:1;scale:1;translate:0 0;rotate:0deg}}
+@keyframes glint{0%{background-position:160% 0,0 0}12%,100%{background-position:-60% 0,0 0}}
+
+/* ---- home: picture and emblem ---- */
+.stage{perspective:1100px}
+.figure{position:relative;transform:translate3d(calc(var(--px,0)*-16px),calc(var(--py,0)*-12px),0);transition:transform .25s ease-out}
+.figure::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,#ffd97866,#ff8a4422 62%,transparent)}
+.figure img{position:relative}
+.emblem{transform:translate3d(calc(var(--px,0)*24px),calc(var(--py,0)*18px),0);transition:transform .25s ease-out}
+.emblem svg{width:min(100%,470px)}
+.rays{animation-duration:38s}
+.side p{font-size:20px;color:#fff}
+.fx .figure{animation:fromleft 1s .45s cubic-bezier(.16,1,.3,1) backwards}
+.fx .figure::before{animation:pulse 4.5s 1.5s ease-in-out infinite}
+.fx .figure img{animation:float 7s 1.5s ease-in-out infinite}
+.fx .emblem{animation:burst 1.1s .6s cubic-bezier(.16,1.15,.3,1) backwards}
+.fx .side p{animation:rise .7s 1s cubic-bezier(.16,1,.3,1) backwards}
+.fx .side .btn{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards}
+.fx .side .btn:nth-child(1){animation-delay:1.12s}.fx .side .btn:nth-child(2){animation-delay:1.22s}.fx .side .btn:nth-child(3){animation-delay:1.32s}
+@keyframes fromleft{from{opacity:0;translate:-60vw 0;rotate:-8deg}}
+@keyframes burst{from{opacity:0;scale:.1;rotate:-200deg}}
+@keyframes rise{from{opacity:0;translate:0 46px}}
+@keyframes float{50%{translate:0 -14px}}
+@keyframes pulse{50%{opacity:.45;scale:1.07}}
+
+/* ---- home: welcome band ---- */
+.welcome{position:relative;background:linear-gradient(90deg,#030b0ce6,#0a2425b8 60%,#030b0ce6);border-block:1px solid #f6cf6b44;text-align:center;padding-block:clamp(44px,8vw,110px)}
+.welcome h2{font:700 clamp(60px,17vw,220px)/.82 var(--title);margin:0;color:transparent;background:var(--metal);-webkit-background-clip:text;background-clip:text;padding:.08em .06em .14em;text-shadow:none}
+.welcome p{font-size:clamp(18px,2.4vw,26px);margin:14px auto 0;max-width:34ch;color:var(--sand)}
+
+/* ---- cards and panels ---- */
+.card{border-radius:10px;border:1px solid #f6cf6b3d;transition:transform .2s ease-out,border-color .2s,box-shadow .2s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));position:relative}
+.card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px);border-color:var(--gold);box-shadow:0 22px 50px #000a,0 0 34px #f6cf6b38}
+.card .ban img,.card .ban svg{transition:scale .6s cubic-bezier(.16,1,.3,1)}.card:hover .ban img,.card:hover .ban svg{scale:1.1}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffe9a83d,transparent 46%);opacity:0;transition:opacity .2s}.card:hover::after{opacity:1}
+.card h3{font:700 30px/1 var(--title);color:var(--gold)}
+/* a lone card spreads across the row instead of leaving a hole */
+@media(min-width:720px){.grid>.card:only-child{grid-column:1/-1;flex-direction:row}.grid>.card:only-child .ban{flex:0 0 44%;aspect-ratio:auto;min-height:300px}.grid>.card:only-child .body{padding:32px;justify-content:center}.grid>.card:only-child .meta{margin-top:6px}.grid>.card:only-child h3{font-size:46px}.grid>.card:only-child p{font-size:18px}}
+.changes div{border-radius:8px;border-color:#f6cf6b2e;transition:border-color .2s,background .2s,translate .2s}
+.changes div:hover{border-color:var(--gold);background:#123233;translate:0 -4px}
+.changes b{font-family:var(--title);font-size:24px;line-height:1.05;color:var(--gold)}
+.steps li{border-radius:8px;border-color:#f6cf6b2e}.steps li::before{background:linear-gradient(180deg,#ffd978,#f2622f);color:#1b0b05}
+.wideban{border-radius:10px;box-shadow:0 0 0 1px #f6cf6b66,0 26px 70px #000b}
+.fx .wideban{animation:unroll .9s cubic-bezier(.7,0,.2,1) backwards}
+@keyframes unroll{from{clip-path:polygon(0 0,0 0,-20% 100%,-20% 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}
+
+/* ---- donate band ---- */
+.giveband{background:linear-gradient(100deg,#3a0f08e6,#a5321af2 45%,#f2622f);color:#fff;border-block:1px solid #ffb27a77}
+.giveband h2{font-size:clamp(34px,4.6vw,52px)}.giveband p{font-size:18px}
+.giveband .btn{background:#170703;color:var(--gold);border-color:#f6cf6b77;min-height:54px;padding-inline:32px;font-size:18px}
+
+/* ---- scroll animations (effects.js adds .in when a piece comes on screen) ---- */
+[data-r]{opacity:0;transition:opacity .7s,translate .8s cubic-bezier(.16,1,.3,1),clip-path .95s cubic-bezier(.7,0,.2,1),scale .7s cubic-bezier(.16,1.2,.3,1);transition-delay:var(--d,0ms)}
+[data-r=up]{translate:0 70px}[data-r=left]{translate:-110px 0}[data-r=right]{translate:110px 0}[data-r=pop]{scale:.7}
+[data-r=wipe]{clip-path:polygon(0 0,0 0,-25% 100%,-25% 100%)}
+[data-r].in{opacity:1;translate:0 0;scale:1}
+[data-r=wipe].in{clip-path:polygon(0 0,130% 0,105% 100%,0 100%)}
+
+/* ---- sword-slash page wipe ---- */
+#wipe{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;visibility:hidden}
+#wipe.go{visibility:visible}
+#wipe i{position:absolute;top:-10%;height:120%;left:-60vw;width:220vw;transform:translateX(-230vw) skewX(-24deg);background:linear-gradient(90deg,#071b1c,#0f3d3e 50%,#071b1c);border-inline:7px solid #fff1b8;box-shadow:0 0 60px 12px #ffb74d}
+#wipe.go i{animation:slash .78s cubic-bezier(.6,.05,.3,1)}
+@keyframes slash{0%{transform:translateX(-230vw) skewX(-24deg)}44%,56%{transform:translateX(0) skewX(-24deg)}100%{transform:translateX(230vw) skewX(-24deg)}}
+
+/* ---- thank-you box ---- */
+#thanks h2{font-size:42px;color:var(--gold)}#thanks{border-color:#f6cf6b77}
+.fx #thanks[open]{animation:burstbox .5s cubic-bezier(.16,1.2,.3,1)}
+@keyframes burstbox{from{opacity:0;scale:.6;translate:0 40px}}
+
+/* "Pause background" also rests the looping movement */
+.calm .rays,.calm .figure::before,.calm .figure img,.calm .metal .l::after{animation-play-state:paused!important}
+@media(max-width:640px){.hero h1.metal{font-size:clamp(54px,19vw,120px)}.emblem svg{width:min(78vw,300px)}.logo{font-size:24px}nav a{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){.btn,.card,.changes div,.figure,.emblem,.logo svg,nav a::after,.card .ban img{transition:none}.btn:hover,.card:hover{translate:none;transform:none}}
+
+/* pieces sliding in from the side never widen the page */
+#view{overflow-x:clip}
+/* on laptop and desktop screens the whole home picture, text and buttons fit without scrolling */
+@media(min-width:900px){.hero h1.metal{font-size:min(12.4vw,21vh,168px)}.hero .wrap{padding-block:18px 28px}.figure{width:min(100%,max(340px,64vh));margin-inline:auto}.figure img{max-height:none}.emblem svg{width:min(100%,max(230px,38vh))}.side p{margin-bottom:16px}}
