@@ -13,6 +13,7 @@ window.SITE = {
   about: "Hey, I'm LitBoiQua. I make mods for all kinds of games, not just one. This is where I post them, so you can see what each mod does, download it and find out how to install it. Thanks for checking out my work, and have fun!",
   donate: "https://cash.app/$litboiqua",       // your Cash App link
   youtube: "https://www.youtube.com/@litboiqua", // Subscribe buttons open this (leave empty to hide them)
+  youtubeChannelId: "UCMq63t6LmMSFpN4_1VayxNQ", // shows your live subscriber count (leave empty to hide it)
   contact: "",                                // e.g. "you@example.com" or a Discord tag
   socials: [
     { label: "YouTube", url: "https://www.youtube.com/@litboiqua" },            // leave url empty to hide a link
