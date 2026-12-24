@@ -149,6 +149,11 @@ header{background:#0a2c2deb}footer{background:#0a2c2dd9}
 .rays{animation:turn 90s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
 @media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}.emblem svg{width:230px}}
 @media(prefers-reduced-motion:reduce){.rays{animation:none}}
+/* download and subscriber counts */
+.stats{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px;min-height:28px}
+.side .stats{justify-content:center}
+.dls{font-size:16px}.dls b{font-size:22px;color:#f6cf6b}
+.subwrap{display:inline-flex;align-items:center;gap:8px}.subs{width:112px;height:24px;border:0;color-scheme:light}
 /* subscribe button and thank-you box */
 .btn.yt{background:#c00;color:#fff}.btn.yt:hover{background:#e00000}
 #thanks{width:min(440px,calc(100vw - 32px));background:#0c2324;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:28px 24px;text-align:center;box-shadow:0 24px 70px #000b}
