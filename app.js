@@ -36,6 +36,29 @@ const sampleNote = () => MODS.some(isSample) ? `<p class="sample">Cards marked S
 // Subscribe button: opens the channel with YouTube's own "confirm subscription" box
 const subBtn = () => S.youtube ? `<a class="btn yt" href="${esc(S.youtube)}?sub_confirmation=1" target="_blank" rel="noopener"><svg width="24" height="17" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4.5" fill="#fff"/><path d="M9.7 4.7v7.6l6.4-3.8z" fill="#c00"/></svg>Subscribe</a>` : '';
 
+// Live numbers: downloads come from GitHub, subscribers from YouTube's own button.
+// If a number can't be loaded, it stays hidden.
+const REPO = 'LitBoiQua/litboiqua.github.io';
+const stats = id => `<div class="stats"><span class="dls" data-count="${esc(id || '')}" hidden></span>${S.youtubeChannelId ? `<span class="dls subwrap"><iframe class="subs" src="https://www.youtube.com/subscribe_embed?channelid=${esc(S.youtubeChannelId)}&amp;layout=default&amp;count=default" title="YouTube subscribers" scrolling="no"></iframe> subscribers</span>` : ''}</div>`;
+let counts;
+function loadCounts() {
+  return counts ||= (async () => {
+    try { const c = JSON.parse(localStorage.getItem('dlcounts')); if (c && Date.now() - c.at < 6e5) return c.by; } catch {}
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
+    if (!r.ok) throw new Error('GitHub ' + r.status);
+    const by = {};
+    for (const rel of await r.json()) for (const a of rel.assets) { const id = rel.tag_name.replace(/-v[\d.]+$/, ''); by[id] = (by[id] || 0) + a.download_count; }
+    try { localStorage.setItem('dlcounts', JSON.stringify({ at: Date.now(), by })); } catch {}
+    return by;
+  })().catch(() => { counts = null; return null; });
+}
+function fillStats() {
+  loadCounts().then(by => by && view.querySelectorAll('[data-count]').forEach(el => {
+    const n = el.dataset.count ? by[el.dataset.count] || 0 : Object.values(by).reduce((a, b) => a + b, 0);
+    el.innerHTML = `<b>${n.toLocaleString()}</b> download${n === 1 ? '' : 's'}`; el.hidden = false;
+  }));
+}
+
 const pages = {
   home() {
     const latest = MODS.slice(0, 6);
@@ -48,6 +71,7 @@ const pages = {
           <div class="emblem">${document.getElementById('emblem').innerHTML}</div>
           <p>${esc(S.tagline)}</p>
           <div class="row">${star ? `<a class="btn hot" href="#mod-${esc(star.id)}">Get ${esc(star.title)}</a>` : ''}<a class="btn ghost" href="#mods">Browse the mods</a>${subBtn()}</div>
+          ${stats()}
         </div>
       </div>
     </div></section>
@@ -124,6 +148,7 @@ function modPage(m) {
         ${subBtn()}
       </div>
       <div class="size">${[m.download?.size, m.region, m.updated && 'Updated ' + fmt(m.updated)].filter(Boolean).map(esc).join(' · ')}</div>
+      ${stats(m.id)}
     </div>
     ${m.banner ? '' : `<div class="ban">${banner(m)}</div>`}
   </div></section>
@@ -164,6 +189,7 @@ function route() {
   if (h.startsWith('mod-')) { const m = MODS.find(x => 'mod-' + x.id === h); html = m ? modPage(m) : `<p class="wrap band">That mod wasn't found. <a href="#mods">See all mods</a>.</p>`; key = 'mods'; }
   else html = (pages[h] || pages.home)();
   view.innerHTML = html;
+  fillStats();
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + key));
   if (h === 'mods') { ['q','fgame','fplat'].forEach(id => document.getElementById(id).addEventListener('input', drawList)); drawList(); }
   document.title = (h.startsWith('mod-') && MODS.find(x => 'mod-' + x.id === h)?.title) || S.name || "LitBoiQua's Mods";
