@@ -2,8 +2,8 @@
 //  YOUR SITE SETTINGS — change these to make the site yours
 // ============================================================
 window.SITE = {
-  name: "LitBoiQua's Mods",
-  tagline: "I make mods for games. Check them out and download them here.",
+  name: "LitBoiQua Mods and Apps",
+  tagline: "I make mods and apps for games. Check them out and download them here.",
   // Big picture on the home page. To use your own render, save it in the images
   // folder and change the name here. A PNG with a see-through background looks best:
   // set heroCutout to true for that kind of picture.
@@ -27,6 +27,38 @@ window.SITE = {
 //  YOUR MODS - newest first.
 // ============================================================
 window.MODS = [
+  {
+    id: "music-converter",
+    kind: "app",
+    title: "LitBoiQua Music Converter",
+    game: "Ocarina of Time and Majora's Mask",
+    platform: "Windows app",
+    region: "Windows 10 or 11 (64-bit)",
+    version: "1.0",
+    updated: "2026-12-26",
+    status: "Released",
+    hue: 160,
+    banner: "images/music-converter-banner.jpg",
+    thumb: "images/music-converter-card.jpg",
+    summary: "Turns your music into an O2R file for Ocarina of Time and Majora's Mask.",
+    description: "Converts music into an O2R file for The Legend of Zelda: Ocarina of Time and The Legend of Zelda: Majora's Mask. Drop your music in, press Make O2R, and the same file works in both games. It reads MP3, WAV, OGG, FLAC, M4A and even videos. The sample rate and volume are set for you.",
+    download: { url: "https://github.com/LitBoiQua/litboiqua.github.io/releases/download/music-converter-v1.0/LitBoiQua-Music-Converter-v1.0.zip", label: "Download v1.0 (.zip)", size: "87 MB" },
+    install: "converter",
+    notes: [
+      "Unzip the whole folder and keep the files together.",
+      "Your games need to be Ship of Harkinian (Ocarina of Time) or 2 Ship 2 Harkinian (Majora's Mask).",
+      "No games or music are included.",
+      "Windows may say it doesn't recognize the app the first time you open it, because it's new."
+    ],
+    bugs: [],
+    screenshots: ["images/music-converter-app.png"],
+    video: "",
+    changelog: [],
+    credits: [
+      { name: "LitBoiQua", role: "Made this app" },
+      { name: "FFmpeg", role: "Free program that reads the music files (GPL license)", url: "https://ffmpeg.org" }
+    ]
+  },
   {
     id: "sc2-link",
     title: "Soul Calibur 2 Link",
