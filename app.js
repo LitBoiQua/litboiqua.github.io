@@ -70,14 +70,14 @@ const pages = {
         <div class="side">
           <div class="emblem">${document.getElementById('emblem').innerHTML}</div>
           <p>${esc(S.tagline)}</p>
-          <div class="row">${star ? `<a class="btn hot" href="#mod-${esc(star.id)}">Get ${esc(star.title)}</a>` : ''}<a class="btn ghost" href="#mods">Browse the mods</a>${subBtn()}</div>
+          <div class="row">${star ? `<a class="btn hot" href="#mod-${esc(star.id)}">Get ${esc(star.title)}</a>` : ''}<a class="btn ghost" href="#mods">Browse mods and apps</a>${subBtn()}</div>
           ${stats()}
         </div>
       </div>
     </div></section>
-    <section class="welcome"><div class="wrap"><h2>Welcome</h2><p>Take a look around and grab a mod.</p></div></section>
+    <section class="welcome"><div class="wrap"><h2>Welcome</h2><p>Take a look around and grab a mod or an app.</p></div></section>
     <section class="band"><div class="wrap">
-      <div class="head"><h2>Latest releases</h2><a href="#mods">${MODS.length === 1 ? 'See it on the mods page' : `All ${MODS.length} mods`}</a></div>
+      <div class="head"><h2>Latest releases</h2><a href="#mods">${MODS.length === 1 ? 'See it on the mods page' : `See all ${MODS.length}`}</a></div>
       ${sampleNote()}
       ${latest.length ? `<div class="grid">${latest.map(card).join('')}</div>` : `<div class="empty">No mods posted yet. Check back soon.</div>`}
     </div></section>
@@ -86,9 +86,9 @@ const pages = {
   mods() {
     const games = [...new Set(MODS.map(m => m.game))].sort();
     return `<section class="band"><div class="wrap">
-      <div class="head"><h2>All mods</h2></div>
+      <div class="head"><h2>Mods and apps</h2></div>
       <div class="filters">
-        <input id="q" type="search" placeholder="Search mods" aria-label="Search mods">
+        <input id="q" type="search" placeholder="Search mods and apps" aria-label="Search mods and apps">
         <select id="fgame" aria-label="Game"><option value="">Every game</option>${games.map(g=>`<option>${esc(g)}</option>`).join('')}</select>
         <select id="fplat" aria-label="Console"><option value="">Every platform</option>${[...new Set(MODS.map(m => m.platform))].sort().map(p=>`<option>${esc(p)}</option>`).join('')}</select>
       </div>
@@ -98,10 +98,19 @@ const pages = {
   },
   install() {
     return `<section class="band"><div class="wrap" style="max-width:900px">
-      <h1>Install guides</h1>
-      <p>These guides are for my Twilight Princess Dusklight mods.</p>
-      <div class="tabs"><a href="#install" class="${guide==='android'?'':'on'}" data-g="dusk">PC</a><a href="#install" class="${guide==='android'?'on':''}" data-g="android">Android</a></div>
-      ${guide === 'android' ? `
+      <h1>Guides</h1>
+      <p>${guide === 'converter' ? 'How to use LitBoiQua Music Converter on Windows.' : 'These guides are for my Twilight Princess Dusklight mods.'}</p>
+      <div class="tabs">${[['dusk','PC mod'],['android','Android mod'],['converter','Music Converter']].map(([g,l]) => `<a href="#install" class="${guide===g?'on':''}" data-g="${g}">${l}</a>`).join('')}</div>
+      ${guide === 'converter' ? `
+      <h2>Using the Music Converter</h2>
+      <ol class="steps">
+        <li>Unzip the whole folder and keep the files together. Then open <b>LitBoiQua Music Converter</b> and drop your music in. Whole folders work too.</li>
+        <li>Check each name. That's what you'll see in the game. Pick <b>Loops</b> for area and battle music, or <b>Plays once</b> for short jingles, like opening a chest.</li>
+        <li><b>Loop start</b> is where the song jumps back to, and <b>Loop end</b> is when it jumps back. Press <b>Hear loop</b> to check that it sounds smooth.</li>
+        <li>Press <b>Make O2R</b> and save it.</li>
+        <li>Put the <code>.o2r</code> in the game's <code>mods</code> folder. The same file works in both games.</li>
+        <li>Start the game, open the menu (Esc), find the <b>Audio Editor</b> and pick your song for any area.</li>
+      </ol>` : guide === 'android' ? `
       <h2>Installing on Android</h2>
       <ol class="steps">
         <li>Set up Twilight Princess Dusklight on your phone or tablet, using game files from a copy you own.</li>
@@ -137,12 +146,12 @@ function modPage(m) {
   const li = a => (a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   return `<section class="mtop${m.banner ? ' wide' : ''}"><div class="wrap">
     ${m.banner ? `<img class="wideban" src="${esc(m.banner)}" alt="${esc(m.title)} banner">` : ''}
-    <div><a class="back" href="#mods">← All mods</a>
+    <div><a class="back" href="#mods">← All mods and apps</a>
       <div class="chips" style="margin-bottom:12px">${statusChip(m.status)}<span class="chip">${esc(m.platform)}</span><span class="chip">${esc(m.game)}</span>${m.version?`<span class="chip">v${esc(m.version)}</span>`:''}</div>
       <h1>${esc(m.title)}</h1><p>${esc(m.summary)}</p>
       <div class="row">
         ${dl ? `<a class="btn hot" data-dl href="${esc(m.download.url)}">${esc(m.download.label || 'Download')}</a>` : `<span class="btn hot" aria-disabled="true">No download yet</span>`}
-        <a class="btn ghost" href="#install" data-g="${esc(m.install||'patch')}">Installation guide</a>
+        <a class="btn ghost" href="#install" data-g="${esc(m.install||'patch')}">${m.kind === 'app' ? 'How to use it' : 'Installation guide'}</a>
         ${m.alt ? `<a class="btn ghost" href="#mod-${esc(m.alt.id)}">${esc(m.alt.label)}</a>` : ''}
         ${m.video ? `<a class="btn ghost" href="${esc(m.video)}" target="_blank" rel="noopener">Watch the trailer</a>` : ''}
         ${subBtn()}
@@ -156,7 +165,7 @@ function modPage(m) {
     <div>
       ${isSample(m) ? `<p class="sample">Sample mod, shown to demonstrate the page layout.</p>` : ''}
       ${yt ? `<div class="sec trailer"><h2>Trailer</h2><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(m.title)} trailer" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : ''}
-      <div class="sec"><h2>About this mod</h2><p>${esc(m.description)}</p></div>
+      <div class="sec"><h2>About this ${m.kind === 'app' ? 'app' : 'mod'}</h2><p>${esc(m.description)}</p></div>
       ${m.changes?.length ? `<div class="sec"><h2>What's changed</h2><div class="changes">${m.changes.map(c=>`<div><b>${esc(c.title)}</b><span>${esc(c.text)}</span></div>`).join('')}</div></div>` : ''}
       ${m.screenshots?.length ? `<div class="sec"><h2>Screenshots</h2><div class="shots">${m.screenshots.map((s,i)=>`<img src="${esc(s)}" alt="${esc(m.title)} screenshot ${i+1}" loading="lazy">`).join('')}</div></div>` : ''}
       ${m.changelog?.length ? `<div class="sec"><h2>Changelog</h2><ol class="log">${m.changelog.map(c=>`<li><b>v${esc(c.version)}</b><time>${esc(fmt(c.date))}</time><ul>${li(c.items)}</ul></li>`).join('')}</ol></div>` : ''}
@@ -171,14 +180,14 @@ function modPage(m) {
 
 function giveBand() {
   if (!S.donate) return '';
-  return `<section class="giveband band"><div class="wrap"><div><h2>Enjoying the mods?</h2><p>If you'd like to support my work, you can donate on Cash App.</p></div><a class="btn" href="${esc(S.donate)}">Donate</a></div></section>`;
+  return `<section class="giveband band"><div class="wrap"><div><h2>Enjoying the mods and apps?</h2><p>If you'd like to support my work, you can donate on Cash App.</p></div><a class="btn" href="${esc(S.donate)}">Donate</a></div></section>`;
 }
 
 // ---------- mods list filtering ----------
 function drawList() {
   const q = (document.getElementById('q')?.value || '').toLowerCase(), g = document.getElementById('fgame')?.value, p = document.getElementById('fplat')?.value;
   const rows = MODS.filter(m => (!g || m.game === g) && (!p || m.platform === p) && (!q || [m.title,m.game,m.summary].join(' ').toLowerCase().includes(q)));
-  document.getElementById('list').innerHTML = rows.length ? rows.map(card).join('') : `<div class="empty">No mods match that search.</div>`;
+  document.getElementById('list').innerHTML = rows.length ? rows.map(card).join('') : `<div class="empty">Nothing matches that search.</div>`;
 }
 
 // ---------- router ----------
@@ -192,7 +201,7 @@ function route() {
   fillStats();
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + key));
   if (h === 'mods') { ['q','fgame','fplat'].forEach(id => document.getElementById(id).addEventListener('input', drawList)); drawList(); }
-  document.title = (h.startsWith('mod-') && MODS.find(x => 'mod-' + x.id === h)?.title) || S.name || "LitBoiQua's Mods";
+  document.title = (h.startsWith('mod-') && MODS.find(x => 'mod-' + x.id === h)?.title) || S.name || "LitBoiQua Mods and Apps";
   window.scrollTo({ top: 0, behavior: 'instant' });
   enterPage(view);
 }
@@ -205,11 +214,11 @@ view.addEventListener('click', e => { if (S.youtube && e.target.closest('[data-d
 thanks.addEventListener('click', e => { if (e.target === thanks || e.target.closest('[data-close]')) thanks.close(); });
 
 function start() {
-  document.getElementById('sitename').textContent = S.name || "LitBoiQua's Mods";
-  document.getElementById('footname').textContent = S.name || "LitBoiQua's Mods";
+  document.getElementById('sitename').textContent = S.name || "LitBoiQua Mods and Apps";
+  document.getElementById('footname').textContent = S.name || "LitBoiQua Mods and Apps";
   const give = document.getElementById('navgive');
   if (S.donate) give.href = S.donate; else give.remove();
-  document.getElementById('footlinks').innerHTML = [['#mods','Mods'],['#install','Install guides'],['#about','About'], ...(S.socials||[]).filter(s=>s.url).map(s=>[s.url,s.label])].map(([u,l])=>`<a href="${esc(u)}">${esc(l)}</a>`).join('');
+  document.getElementById('footlinks').innerHTML = [['#mods','Mods and Apps'],['#install','Guides'],['#about','About'], ...(S.socials||[]).filter(s=>s.url).map(s=>[s.url,s.label])].map(([u,l])=>`<a href="${esc(u)}">${esc(l)}</a>`).join('');
   addEventListener('hashchange', () => changePage(route));
   route();
 }
