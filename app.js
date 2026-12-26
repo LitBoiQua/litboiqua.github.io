@@ -3,6 +3,7 @@ const S = window.SITE || {}, MODS = window.MODS || [];
 const view = document.getElementById('view');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = d => { if (!d) return ''; const [y,m,day] = d.split('-').map(Number); return new Date(y, m-1, day).toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'}); };
+const isApp = m => m.kind === 'app', MOD = MODS.filter(m => !isApp(m)), APP = MODS.filter(isApp);
 const isSample = m => ['sky-temple-hard-mode','kart-rally-hd-ui','sky-temple-randomizer'].includes(m.id);
 const statusChip = s => s ? `<span class="chip s-${esc(String(s).split(' ')[0])}">${esc(s)}</span>` : '';
 
@@ -61,7 +62,6 @@ function fillStats() {
 
 const pages = {
   home() {
-    const latest = MODS.slice(0, 6);
     const star = MODS.find(m => m.id === S.heroMod);
     return `<section class="hero"><div class="wrap">
       ${metalTitle(S.name)}
@@ -70,30 +70,35 @@ const pages = {
         <div class="side">
           <div class="emblem">${document.getElementById('emblem').innerHTML}</div>
           <p>${esc(S.tagline)}</p>
-          <div class="row">${star ? `<a class="btn hot" href="#mod-${esc(star.id)}">Get ${esc(star.title)}</a>` : ''}<a class="btn ghost" href="#mods">Browse mods and apps</a>${subBtn()}</div>
+          <div class="row">${star ? `<a class="btn hot" href="#mod-${esc(star.id)}">Get ${esc(star.title)}</a>` : ''}<a class="btn ghost" href="#mods">Mods</a><a class="btn ghost" href="#apps">Apps</a>${subBtn()}</div>
           ${stats()}
         </div>
       </div>
     </div></section>
     <section class="welcome"><div class="wrap"><h2>Welcome</h2><p>Take a look around and grab a mod or an app.</p></div></section>
-    <section class="band"><div class="wrap">
-      <div class="head"><h2>Latest releases</h2><a href="#mods">${MODS.length === 1 ? 'See it on the mods page' : `See all ${MODS.length}`}</a></div>
-      ${sampleNote()}
-      ${latest.length ? `<div class="grid">${latest.map(card).join('')}</div>` : `<div class="empty">No mods posted yet. Check back soon.</div>`}
-    </div></section>
+    ${[['Mods', '#mods', MOD], ['Apps', '#apps', APP]].filter(x => x[2].length).map(([name, url, list]) => `<section class="band"><div class="wrap">
+      <div class="head"><h2>${name}</h2>${list.length > 6 ? `<a href="${url}">See all ${list.length}</a>` : ''}</div>
+      <div class="grid">${list.slice(0, 6).map(card).join('')}</div>
+    </div></section>`).join('')}
     ${giveBand()}`;
   },
   mods() {
-    const games = [...new Set(MODS.map(m => m.game))].sort();
+    const games = [...new Set(MOD.map(m => m.game))].sort();
     return `<section class="band"><div class="wrap">
-      <div class="head"><h2>Mods and apps</h2></div>
+      <div class="head"><h2>Mods</h2></div>
       <div class="filters">
-        <input id="q" type="search" placeholder="Search mods and apps" aria-label="Search mods and apps">
+        <input id="q" type="search" placeholder="Search mods" aria-label="Search mods">
         <select id="fgame" aria-label="Game"><option value="">Every game</option>${games.map(g=>`<option>${esc(g)}</option>`).join('')}</select>
-        <select id="fplat" aria-label="Console"><option value="">Every platform</option>${[...new Set(MODS.map(m => m.platform))].sort().map(p=>`<option>${esc(p)}</option>`).join('')}</select>
+        <select id="fplat" aria-label="Console"><option value="">Every platform</option>${[...new Set(MOD.map(m => m.platform))].sort().map(p=>`<option>${esc(p)}</option>`).join('')}</select>
       </div>
       ${sampleNote()}
       <div class="grid" id="list"></div>
+    </div></section>`;
+  },
+  apps() {
+    return `<section class="band"><div class="wrap">
+      <div class="head"><h2>Apps</h2></div>
+      ${APP.length ? `<div class="grid">${APP.map(card).join('')}</div>` : `<div class="empty">No apps posted yet. Check back soon.</div>`}
     </div></section>`;
   },
   install() {
@@ -146,7 +151,7 @@ function modPage(m) {
   const li = a => (a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   return `<section class="mtop${m.banner ? ' wide' : ''}"><div class="wrap">
     ${m.banner ? `<img class="wideban" src="${esc(m.banner)}" alt="${esc(m.title)} banner">` : ''}
-    <div><a class="back" href="#mods">← All mods and apps</a>
+    <div><a class="back" href="#${isApp(m) ? 'apps' : 'mods'}">← All ${isApp(m) ? 'apps' : 'mods'}</a>
       <div class="chips" style="margin-bottom:12px">${statusChip(m.status)}<span class="chip">${esc(m.platform)}</span><span class="chip">${esc(m.game)}</span>${m.version?`<span class="chip">v${esc(m.version)}</span>`:''}</div>
       <h1>${esc(m.title)}</h1><p>${esc(m.summary)}</p>
       <div class="row">
@@ -186,7 +191,7 @@ function giveBand() {
 // ---------- mods list filtering ----------
 function drawList() {
   const q = (document.getElementById('q')?.value || '').toLowerCase(), g = document.getElementById('fgame')?.value, p = document.getElementById('fplat')?.value;
-  const rows = MODS.filter(m => (!g || m.game === g) && (!p || m.platform === p) && (!q || [m.title,m.game,m.summary].join(' ').toLowerCase().includes(q)));
+  const rows = MOD.filter(m => (!g || m.game === g) && (!p || m.platform === p) && (!q || [m.title,m.game,m.summary].join(' ').toLowerCase().includes(q)));
   document.getElementById('list').innerHTML = rows.length ? rows.map(card).join('') : `<div class="empty">Nothing matches that search.</div>`;
 }
 
@@ -195,7 +200,7 @@ let guide = 'dusk';
 function route() {
   const h = location.hash.slice(1) || 'home';
   let html, key = h;
-  if (h.startsWith('mod-')) { const m = MODS.find(x => 'mod-' + x.id === h); html = m ? modPage(m) : `<p class="wrap band">That mod wasn't found. <a href="#mods">See all mods</a>.</p>`; key = 'mods'; }
+  if (h.startsWith('mod-')) { const m = MODS.find(x => 'mod-' + x.id === h); html = m ? modPage(m) : `<p class="wrap band">That mod wasn't found. <a href="#mods">See all mods</a>.</p>`; key = m && isApp(m) ? 'apps' : 'mods'; }
   else html = (pages[h] || pages.home)();
   view.innerHTML = html;
   fillStats();
@@ -218,7 +223,7 @@ function start() {
   document.getElementById('footname').textContent = S.name || "LitBoiQua Mods and Apps";
   const give = document.getElementById('navgive');
   if (S.donate) give.href = S.donate; else give.remove();
-  document.getElementById('footlinks').innerHTML = [['#mods','Mods and Apps'],['#install','Guides'],['#about','About'], ...(S.socials||[]).filter(s=>s.url).map(s=>[s.url,s.label])].map(([u,l])=>`<a href="${esc(u)}">${esc(l)}</a>`).join('');
+  document.getElementById('footlinks').innerHTML = [['#mods','Mods'],['#apps','Apps'],['#install','Guides'],['#about','About'], ...(S.socials||[]).filter(s=>s.url).map(s=>[s.url,s.label])].map(([u,l])=>`<a href="${esc(u)}">${esc(l)}</a>`).join('');
   addEventListener('hashchange', () => changePage(route));
   route();
 }
