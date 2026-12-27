@@ -118,15 +118,17 @@ const pages = {
       </ol>` : guide === 'voice' ? `
       <h2>Using the Voice Converter</h2>
       <ol class="steps">
-        <li>Unzip the whole folder and keep the files together. Then open <b>LitBoiQua Voice Converter</b>. If it asks, pick <code>oot.o2r</code> or <code>mm.o2r</code> from your game folder.</li>
-        <li>Pick the <b>Ocarina of Time</b> tab or the <b>Majora's Mask</b> tab, then pick which Link.</li>
+        <li>Unzip the whole folder and keep the files together. Then open <b>LitBoiQua Voice Converter</b>. If it asks, pick <code>oot.o2r</code> or <code>mm.o2r</code> from your game folder. For Twilight Princess, it needs the GameCube disc file you use with Dusklight. If that file is compressed (like <code>.rvz</code>), it also asks where <code>dusklight.exe</code> is.</li>
+        <li>Pick the tab for your game, then pick which list of clips you want.</li>
         <li>On the left, press <b>Play</b> to hear Link's clip.</li>
         <li>On the right, on the same number, press <b>Record</b> and say your line, then press <b>Stop</b>. Or drop a sound file on it. Clips can be up to 10 seconds.</li>
         <li>Press <b>Play</b> on the right to hear yours. <b>Redo</b> records it again. <b>Remove</b> goes back to Link's own voice.</li>
-        <li>Press <b>Make O2R</b> and save it. Each game gets its own file.</li>
-        <li>Put the <code>.o2r</code> in that game's <code>mods</code> folder. Turn off any other Link voice mod so they don't mix.</li>
+        <li>Press <b>Make O2R</b> (Ocarina and Majora) or <b>Make DUSK</b> (Twilight Princess) and save it.</li>
+        <li>Put the file in that game's <code>mods</code> folder and turn it on. Turn off any other Link voice mod so they don't mix.</li>
       </ol>
-      <p>Your clips are saved by themselves in the <b>My voices</b> folder, so you can close the app and finish later. In Majora's Mask, Deku Link and Goron Link use Young Link's clips too, just higher or deeper.</p>` : guide === 'android' ? `
+      <p>Your clips are saved by themselves in the <b>My voices</b> folder, so you can close the app and finish later. In Majora's Mask, Deku Link and Goron Link use Young Link's clips too, just higher or deeper.</p>
+      <h2>Twilight Princess with other mods</h2>
+      <p>Only one mod can change the game's sound effects at a time. If you use another mod that changes them, press <b>Use with another sound mod</b> and pick that mod before you make your file. Then both work together. Keep both turned on. Make your file again if you update the other mod.</p>` : guide === 'android' ? `
       <h2>Installing on Android</h2>
       <ol class="steps">
         <li>Set up Twilight Princess Dusklight on your phone or tablet, using game files from a copy you own.</li>
