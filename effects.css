@@ -131,3 +131,7 @@ h1,.head h2,.sec h2,.giveband h2,#thanks h2,.wrap>h2{font-family:var(--title);fo
 /* app window pictures keep their own shape */
 .shots img[src$='.png']{aspect-ratio:auto}
 .welcome p,.side p{text-wrap:balance}
+/* only versions get a dot on the changelog line, not each note */
+.log ul li::before{content:none}
+.log ul li{padding:0;margin:0;border:0;list-style:disc}
+.log ul{padding-left:20px}
