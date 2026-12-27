@@ -28,6 +28,39 @@ window.SITE = {
 // ============================================================
 window.MODS = [
   {
+    id: "voice-converter",
+    kind: "app",
+    title: "LitBoiQua Voice Converter",
+    game: "Ocarina of Time and Majora's Mask",
+    platform: "Windows app",
+    region: "Windows 10 or 11 (64-bit)",
+    version: "1.0",
+    updated: "2026-12-26",
+    status: "Released",
+    hue: 215,
+    banner: "images/voice-converter-banner.jpg",
+    thumb: "images/voice-converter-card.jpg",
+    summary: "Replaces Link's voice with your own in Ocarina of Time and Majora's Mask.",
+    description: "Replaces Link's voice with your own in The Legend of Zelda: Ocarina of Time and The Legend of Zelda: Majora's Mask. Play Link's clip, then record your own line or drop a sound file on it. You don't have to replace them all. Clips you skip stay the way they were. When you're done, press Make O2R. Each game gets its own file.",
+    download: { url: "https://github.com/LitBoiQua/litboiqua.github.io/releases/download/voice-converter-v1.0/LitBoiQua-Voice-Converter-v1.0.zip", label: "Download v1.0 (.zip)", size: "87 MB" },
+    install: "voice",
+    notes: [
+      "Unzip the whole folder and keep the files together.",
+      "Your games need to be Ship of Harkinian (Ocarina of Time) or 2 Ship 2 Harkinian (Majora's Mask).",
+      "The app may ask for oot.o2r or mm.o2r from your game folder, so it can play Link's clips. It only reads that file.",
+      "No games or game sounds are included.",
+      "Windows may say it doesn't recognize the app the first time you open it, because it's new."
+    ],
+    bugs: [],
+    screenshots: ["images/voice-converter-app.png"],
+    video: "",
+    changelog: [],
+    credits: [
+      { name: "LitBoiQua", role: "Made this app" },
+      { name: "FFmpeg", role: "Free program that reads the sound files (GPL license)", url: "https://ffmpeg.org" }
+    ]
+  },
+  {
     id: "music-converter",
     kind: "app",
     title: "LitBoiQua Music Converter",
