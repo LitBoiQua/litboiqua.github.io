@@ -104,8 +104,8 @@ const pages = {
   install() {
     return `<section class="band"><div class="wrap" style="max-width:900px">
       <h1>Guides</h1>
-      <p>${guide === 'converter' ? 'How to use LitBoiQua Music Converter on Windows.' : 'These guides are for my Twilight Princess Dusklight mods.'}</p>
-      <div class="tabs">${[['dusk','PC mod'],['android','Android mod'],['converter','Music Converter']].map(([g,l]) => `<a href="#install" class="${guide===g?'on':''}" data-g="${g}">${l}</a>`).join('')}</div>
+      <p>${guide === 'converter' ? 'How to use LitBoiQua Music Converter on Windows.' : guide === 'voice' ? 'How to use LitBoiQua Voice Converter on Windows.' : 'These guides are for my Twilight Princess Dusklight mods.'}</p>
+      <div class="tabs">${[['dusk','PC mod'],['android','Android mod'],['converter','Music Converter'],['voice','Voice Converter']].map(([g,l]) => `<a href="#install" class="${guide===g?'on':''}" data-g="${g}">${l}</a>`).join('')}</div>
       ${guide === 'converter' ? `
       <h2>Using the Music Converter</h2>
       <ol class="steps">
@@ -115,7 +115,18 @@ const pages = {
         <li>Press <b>Make O2R</b> and save it.</li>
         <li>Put the <code>.o2r</code> in the game's <code>mods</code> folder. The same file works in both games.</li>
         <li>Start the game, open the menu (Esc), find the <b>Audio Editor</b> and pick your song for any area.</li>
-      </ol>` : guide === 'android' ? `
+      </ol>` : guide === 'voice' ? `
+      <h2>Using the Voice Converter</h2>
+      <ol class="steps">
+        <li>Unzip the whole folder and keep the files together. Then open <b>LitBoiQua Voice Converter</b>. If it asks, pick <code>oot.o2r</code> or <code>mm.o2r</code> from your game folder.</li>
+        <li>Pick the <b>Ocarina of Time</b> tab or the <b>Majora's Mask</b> tab, then pick which Link.</li>
+        <li>On the left, press <b>Play</b> to hear Link's clip.</li>
+        <li>On the right, on the same number, press <b>Record</b> and say your line, then press <b>Stop</b>. Or drop a sound file on it. Clips can be up to 10 seconds.</li>
+        <li>Press <b>Play</b> on the right to hear yours. <b>Redo</b> records it again. <b>Remove</b> goes back to Link's own voice.</li>
+        <li>Press <b>Make O2R</b> and save it. Each game gets its own file.</li>
+        <li>Put the <code>.o2r</code> in that game's <code>mods</code> folder. Turn off any other Link voice mod so they don't mix.</li>
+      </ol>
+      <p>Your clips are saved by themselves in the <b>My voices</b> folder, so you can close the app and finish later. In Majora's Mask, Deku Link and Goron Link use Young Link's clips too, just higher or deeper.</p>` : guide === 'android' ? `
       <h2>Installing on Android</h2>
       <ol class="steps">
         <li>Set up Twilight Princess Dusklight on your phone or tablet, using game files from a copy you own.</li>
