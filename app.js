@@ -107,9 +107,20 @@ const pages = {
       <p>${guide === 'converter' ? 'How to use LitBoiQua Music Converter on Windows.' : guide === 'voice' ? 'How to use LitBoiQua Voice Converter on Windows.' : 'These guides are for my Twilight Princess Dusklight mods.'}</p>
       <div class="tabs">${[['dusk','PC mod'],['android','Android mod'],['converter','Music Converter'],['voice','Voice Converter']].map(([g,l]) => `<a href="#install" class="${guide===g?'on':''}" data-g="${g}">${l}</a>`).join('')}</div>
       ${guide === 'converter' ? `
-      <h2>Using the Music Converter</h2>
+      <p>Unzip the whole folder and keep the files together. Then open <b>LitBoiQua Music Converter</b>.</p>
+      <h2>Twilight Princess</h2>
       <ol class="steps">
-        <li>Unzip the whole folder and keep the files together. Then open <b>LitBoiQua Music Converter</b> and drop your music in. Whole folders work too.</li>
+        <li>Click the <b>Twilight Princess</b> tab. The game's songs are in one list, starting with the title screen.</li>
+        <li>Press <b>Play</b> to hear a song from the game. The app looks for the disc file you use in Dusklight. If it can't find it, it asks you.</li>
+        <li>Under the song, press <b>Replace with your music</b> and pick your song, or drop it there.</li>
+        <li>Pick <b>Loops</b> to keep repeating, or <b>Plays once</b> for short tunes, like opening a chest. <b>Loop start</b> and <b>Loop end</b> are where it repeats. Press <b>Hear loop</b> to check it.</li>
+        <li>Save it as a <code>.dusk</code> file. <b>Export just one</b> makes a file with only one song. <b>Replace all</b> makes one file with every song you replaced.</li>
+        <li>Put the <code>.dusk</code> in Dusklight's <code>mods</code> folder, start the game and turn it on under <b>Mods</b>.</li>
+      </ol>
+      <p>You can use more than one of these files together. If two of them replace the same song, only one is heard. Each minute of music makes the file about 7 MB bigger. The app remembers your songs, so leave your music files where they are.</p>
+      <h2>Ocarina of Time and Majora's Mask</h2>
+      <ol class="steps">
+        <li>Click the first tab and drop your music in. Whole folders work too.</li>
         <li>Check each name. That's what you'll see in the game. Pick <b>Loops</b> for area and battle music, or <b>Plays once</b> for short jingles, like opening a chest.</li>
         <li><b>Loop start</b> is where the song jumps back to, and <b>Loop end</b> is when it jumps back. Press <b>Hear loop</b> to check that it sounds smooth.</li>
         <li>Press <b>Make O2R</b> and save it.</li>
